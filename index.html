@@ -1,0 +1,146 @@
+<!doctype html><html lang=vi translate=no><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Biology • Meiosis • Giảm phân</title><style>
+*{box-sizing:border-box}body{margin:0;font:15px Arial;color:#f1f7ff;background:#060d20}main{max-width:1580px;margin:auto;padding:10px 1.6%}header,nav,.row,footer{display:flex;align-items:center;gap:7px;flex-wrap:wrap}header img{width:38px}b{color:#62ebd1}h1{font-size:21px;margin:0 auto 0 9px}small{display:block;font-size:.9em;font-weight:400;margin-top:4px;color:#c2d4ee}h1 small{display:inline;margin-left:12px;font-size:16px}button,select{font:600 14px Arial;color:#eef6ff;border:1px solid #334969;background:#142545;border-radius:9px;padding:8px 11px;cursor:pointer}button:hover{border-color:#62ebd1}.on{color:#05283a;background:#62e4ce;border-color:transparent}.on small{color:#144353}nav{margin:8px 0}#tools{margin-left:auto}#tools button,#tools select{padding:7px 9px}#stage{position:relative;border:1px solid #2c365d;border-radius:16px;overflow:hidden;background:radial-gradient(ellipse,#242064,#100f35 62%,#070a1b);height:clamp(272px,calc(100dvh - 276px),745px)}canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}#legend,#hint{position:absolute;bottom:10px;color:#aec0dc;font-size:13px;pointer-events:none}#legend{left:12px}#hint{right:12px}#legend span{margin-right:14px;font-weight:bold}article{margin-top:8px;background:#10203c;border-left:4px solid #5addc8;border-radius:10px;display:flex;align-items:center;padding:10px 14px;gap:20px;line-height:1.3;min-height:74px}#desc{flex:1}#actions{justify-content:center}#actions button{min-width:68px}footer{margin-top:7px}input{flex:1;accent-color:#6de6d1;min-width:80px}#time{font-variant-numeric:tabular-nums}#tabs button{font-size:14px;padding:6px 9px;flex:1;white-space:nowrap}#tabs{width:100%}#tools,#hint,#legend{display:none}#tabs small{font-size:12px}#tabs{align-items:stretch}#full{font-size:17px}.focus #stage{height:calc(100dvh - 176px)}.focus article,.focus #hint{display:none}
+@media(max-width:1120px){button,select,#tabs button{font-size:13px;padding:6px}#tabs small,#hint{display:none}article{font-size:14px}#tools{margin-left:0}#actions button{min-width:0}}
+@media(max-width:790px){main{padding:6px}h1{font-size:16px;margin-left:0}h1 small,header b{display:none}header img{width:31px}header,nav,.row{gap:4px}button,select,#tabs button,#tools button,#tools select{font-size:12px;padding:6px}article{display:block}#actions{margin-top:7px}#stage{height:43vh;min-height:255px}#legend{font-size:11px;bottom:6px}.focus #stage{height:65vh}#tools{justify-content:center}footer{font-size:12px}}
+@media(max-width:900px){#tabs button{flex:1 1 17%;font-size:11px;padding:5px 1px}#stage{height:440px}#tabs small{display:block;font-size:10px}}@media(max-width:540px){#stage{height:105vw;min-height:370px}header b,h1 small{display:none}}</style><main><header><img src="data:image/webp;base64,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" alt="DTV"><b>Biology</b><h1 id=title></h1><div id=langs class=row></div><button id=pure></button><button id=cross></button><button id=full title="Toàn màn hình">⛶</button></header>
+<nav><div id=tabs class=row></div><div id=tools class=row><button id=labels></button><button id=rotate></button><button id=minus>−</button><button id=plus>+</button><button id=reset>↺</button></div></nav>
+<div id=stage><canvas id=view></canvas><div id=legend></div><div id=hint></div></div>
+<article><div id=desc></div><div id=actions class=row></div></article>
+<footer><button id=play></button><button id=tour></button><input type=range id=seek min=0 max=72 step=.01 aria-label="Thời gian"><span id=time></span><select id=speed aria-label="Tốc độ"></select></footer></main><script>
+const $=id=>document.getElementById(id),cv=$('view'),c=cv.getContext('2d'),pi=Math.PI,tau=pi*2
+let lang=0,mode=0,t=0,run=true,auto=false,spin=true,labels=true,focus=false,zoom=1,pan=0,yaw=0,pitch=0,last=0,dirty=true,w,h,items=[],marks=[],hits=[],sprites={},choice=0,video=false
+const colors={A:'#ffcd55',U:'#ff7fa9',G:'#b49aff',C:'#5fe3bc',X:'#42d6ff',Y:'#21aedc',R:'#ff9977',V:'#a28bff',P:'#fdc770',T:'#60f1bc',H:'#e2edff',K:'#ff78a1'}
+const teal='#67edd5',sky='#6ddfff',gold='#ffd379',pink='#ff9db9',vio='#c9bbff',white='#ebf5ff'
+const tr=(s,inline=false)=>{let [a,b]=s.split('|');return !b?a:lang===1?a:lang===2?b:a+(inline?' · '+b:'<small>'+b+'</small>')}
+const tabs=['Prophase I|Đầu I','Crossing over|Trao đổi chéo','Metaphase I|Giữa I','Anaphase I|Sau I','Telophase I|Cuối I','Prophase II|Đầu II','Metaphase II|Giữa II','Anaphase II|Sau II','Telophase II|Cuối II','Products|Kết quả']
+const notes=[
+'DNA has already replicated. Chromosomes condense and homologues pair up.|DNA đã nhân đôi. Bốn nhiễm sắc thể (NST) kép co xoắn và tiếp hợp thành hai cặp tương đồng.',
+'In prophase I, two non-sister chromatids of the long pair exchange corresponding segments.|Trong kì đầu I, hai chromatid không chị em của cặp NST dài trao đổi các đoạn tương ứng. Hãy theo dõi hai đầu đổi màu.',
+'Homologous pairs align on either side of the equator. Each homologue faces a different pole.|Các NST kép tương đồng xếp thành hai hàng ở hai bên mặt phẳng xích đạo. Mỗi NST trong cặp hướng về một cực.',
+'Homologues separate. Sister chromatids remain joined at their centromeres.|Hai NST kép trong mỗi cặp tương đồng phân li về hai cực. Các chromatid chị em vẫn gắn nhau ở vùng tâm động.',
+'Each daughter cell receives two duplicated chromosomes. No DNA replication occurs before meiosis II.|Mỗi tế bào con nhận hai NST kép (n = 2). DNA không nhân đôi giữa hai lần phân bào.',
+'New spindles form in both cells. Each chromosome still has two chromatids.|Thoi phân bào mới hình thành ở cả hai tế bào. Mỗi NST vẫn gồm hai chromatid.',
+'Chromosomes line up in one row per cell. Sister chromatids attach to opposite poles.|Trong mỗi tế bào, các NST kép xếp thành một hàng trên mặt phẳng xích đạo. Hai chromatid chị em hướng về hai cực đối diện.',
+'Sister chromatids separate and become individual chromosomes. Two move to each pole.|Các chromatid chị em tách nhau, trở thành NST đơn. Trong mỗi tế bào, hai NST đơn đi về mỗi cực.',
+'Nuclei re-form and the cytoplasm divides. Each new nucleus has two chromosomes.|Màng nhân tái tạo và tế bào chất phân chia. Mỗi nhân mới có hai NST đơn.',
+'Four haploid cells form. The colored tips identify the two recombinant chromosomes in this example.|Bốn tế bào đơn bội hình thành. Mỗi tế bào có hai NST đơn. Trong ví dụ này, hai NST mang đoạn trao đổi được nhận ra nhờ đầu khác màu.']
+const times=[0,9,18,26,33,40,45,51,58,65,72]
+let co=true,prev=-1,stops=false
+const blue='#45d6ff',rose='#ff759d',mint='#69efbc',purple='#bd98ff'
+function say(a){return tr(a,true)}
+function note(){return !co&&mode===1?'Comparison without crossing over in the illustrated pair.|Đối chứng không trao đổi chéo ở cặp NST đang quan sát.':!co&&mode===9?'Four haploid cells form. No segments were exchanged in this model.|Bốn tế bào đơn bội, mỗi tế bào có hai NST đơn. Mô hình này không có đoạn trao đổi.':notes[mode]}
+function btn(id,arr,sel,fn){$(id).innerHTML=arr.map((s,j)=>'<button class="'+(sel===j?'on':'')+'">'+tr(s)+'</button>').join('');Array.from($(id).children).forEach((b,j)=>b.onclick=()=>fn(j))}
+function ui(){
+ $('title').innerHTML=tr('Meiosis|Giảm phân')
+ btn('langs',['EN · VI','EN','VI'],lang,i=>{lang=i;ui()})
+ btn('tabs',tabs,mode,i=>{t=times[i];run=true;refresh()})
+ $('pure').textContent=lang===1?(focus?'Study':'Present'):(focus?'Học tập':'Trình chiếu')
+ $('cross').textContent=(co?'✓ ':'○ ')+(lang===1?'Crossing over':'Trao đổi chéo')
+ $('cross').className=co?'on':''
+ $('play').textContent=run?(lang===1?'Ⅱ Pause':'Ⅱ Dừng'):(lang===1?'▶ Play':'▶ Phát')
+ $('tour').textContent=lang===1?'↺ Replay':'↺ Phát lại'
+ $('desc').innerHTML=tr(note())
+ btn('actions',['Step by step|Dừng từng kì'],stops?0:-1,()=>{stops=!stops;ui()})
+}
+function tx(s,x,y,color=white,size=17){c.font='bold '+size+'px Arial';c.fillStyle=color;c.textAlign='center';c.textBaseline='middle';c.fillText(s,x,y)}
+function lab(s,x,y,color=white,size=18){let [a,b]=s.split('|');if(lang||!b)tx(lang===2&&b?b:a,x,y,color,size);else{tx(a,x,y-10,color,size);tx(b,x,y+11,'#d0e0f8',size-2)}}
+function path(col,r,...pts){c.beginPath();c.lineCap=c.lineJoin='round';c.strokeStyle=col;c.lineWidth=r;for(let p of pts)if(p.length===2)c.lineTo(...p);else if(p.length===4)c.quadraticCurveTo(...p);else c.bezierCurveTo(...p);c.stroke()}
+function oval(x,y,a,b,fill,col,r=2){c.beginPath();c.ellipse(x,y,a,b,0,0,tau);c.fillStyle=fill;c.fill();c.strokeStyle=col;c.lineWidth=r;c.stroke()}
+function dot(x,y,r,col){oval(x,y,r,r,col,'#071323',1)}
+function ease(a,b){let v=Math.min(1,Math.max(0,(t-a)/(b-a)));return v*v*(3-2*v)}
+function mix(a,b,f){return a+(b-a)*f}
+function cell(x,y,a,b){
+ let g=c.createRadialGradient(x-25,y-22,4,x,y,Math.max(a,b))
+ g.addColorStop(0,'#224369');g.addColorStop(.8,'#0c2b47');g.addColorStop(1,'#1e5b72')
+ oval(x,y,a,b,g,'#7debdc',2.6);oval(x,y,a-5,b-5,'transparent','#54c7e675',1)
+}
+function pole(x,y){c.save();c.translate(x,y);c.shadowColor=gold;c.shadowBlur=10;for(let j=0;j<14;j++){c.rotate(tau/14);path(gold,1.4,[0,0],[13,0])}dot(0,0,5,gold);c.restore()}
+function chrom(j,d,s,x,y,angle,m=1){
+ let col=(j?[purple,mint]:[blue,rose])[d>0?1:0],other=d>0?blue:rose
+ let swap=!j&&co&&s===-d&&t>=13.5
+ let bend=(!j&&co&&s===-d)?ease(10,13)*(1-ease(14,17)):0
+ let L=j?31:48,sep=ease(51,55),k=s*(1-sep)-sep*s*.74
+ c.save();c.translate(x,y);c.rotate(angle);c.scale(m,m)
+ let end=14*k,tip=10*k+(s*13*bend),uncoil=(1-ease(0,5))
+ let pts=[[-L,end],[-.52*L,7*k+uncoil*16*s],[0,0],[.5*L,7*k],[.7*L,tip],[L,end]]
+ if(bend)pts[5][1]+=s*16*bend
+ for(let [wid,base,tail] of [[11,'#03172b','#03172b'],[8,col,swap?other:col],[2,'#ffffff69','#ffffff69']]){
+ c.save();if(wid===2)c.translate(0,-1.6)
+ path(base,wid,...pts.slice(0,5));path(tail,wid,...pts.slice(4));c.restore()}
+ dot(0,0,4.1,white);c.restore()
+}
+function scene(){
+ let f=ease(33,39),g=ease(58,64),align=ease(18,23),pull=ease(26,32),rot=ease(40,45),split=ease(51,57),end=ease(58,64)
+ if(f<1){
+ c.save();c.scale(1,1+.08*f);cell(0,0,220-24*f,181);c.restore()
+ } 
+ if(f>0){c.save();c.globalAlpha=Math.min(1,f*2);for(let d of [-1,1]){
+ if(g<1)cell(0,d*95,201-25*g,89)
+ if(g>0){c.save();c.globalAlpha=g;for(let s of [-1,1])cell(s*107,d*95,100,86);c.restore()}
+ }c.restore()}
+ if(t<10){c.save();c.globalAlpha=1-ease(6,10);oval(0,0,151,128,'#9384d51c','#bda9f6',2);c.restore()}
+ if(t<5){c.save();c.globalAlpha=1-ease(1,5);for(let j=0;j<4;j++){let pts=[];for(let i=0;i<170;i++)pts.push([(j%2?60:-60)+41*Math.sin(i*.13+j)+15*Math.sin(i*.38), (j<2?-54:54)+34*Math.cos(i*.19)+10*Math.sin(i*.52)]);path([blue,mint,rose,purple][j],1.4,...pts)}c.restore()}
+ let sp=ease(15,22)*(1-ease(31,36)),sp2=ease(40,46)*(1-ease(56,61))
+ for(let d of [-1,1]){
+ c.save();c.globalAlpha=sp;pole(0,d*154);c.restore()
+ c.save();c.globalAlpha=sp2;for(let s of [-1,1])pole(s*169,d*95);c.restore()
+ if(t>33){c.save();c.globalAlpha=ease(33,38)*(1-ease(40,44));oval(0,d*95,132,59,'#798cd91a','#b3a6ed');c.restore()}
+ if(t>58)for(let s of [-1,1]){c.save();c.globalAlpha=ease(59,65);oval(s*107,d*95,64,66,'#9384d51a','#b3a6ed');c.restore()}
+ }
+ c.setLineDash([6,5]);if(t>=18&&t<26)path(white,1.7,[-201,0],[201,0]);if(t>=45&&t<51)for(let d of [-1,1])path(white,1.7,[0,d*95-78],[0,d*95+78]);c.setLineDash([])
+ let queue=[]
+ for(let j=0;j<2;j++)for(let d of [-1,1])for(let s of [-1,1]){
+ let a=j?1:-1,pair=ease(3,9)
+ let x=mix(a*66+d*24*(1-pair),0,rot)-s*(83*split+24*end)
+ let y=d*mix(mix(67,23,pair),95,pull)+a*19*pair*(1-align)+a*32*rot
+ let angle=(a*.32+d*.32)*(1-pair)+rot*pi/2
+ c.save();c.globalAlpha=sp;if(s===1)path('#f6ca72',1.6,[0,d*154],[x*1.3,d*124,x,y]);c.restore()
+ c.save();c.globalAlpha=sp2;path('#f6ca72',1.6,[-s*169,d*95],[-s*118,d*95+56*a,x,y]);c.restore()
+ queue.push(()=>chrom(j,d,s,x,y,angle,1-.39*rot))
+ }
+ c.save();c.globalAlpha=ease(1,5);queue.forEach(fn=>fn());c.restore()
+}
+function detail(){
+ lab('Long pair · enlarged|Cặp NST dài phóng to',0,-159,teal,21)
+ let gap=23+14*(1-ease(4,9))+16*ease(26,32),div=ease(51,57)
+ for(let d of [-1,1])for(let s of [-1,1]){
+ let y=d*gap*1.67+s*div*25-10
+ chrom(0,d,s,0,y,0,1.67)
+ }
+ if(t>=10&&t<17&&co)oval(56,-10,21,21,'#ffd37915',gold,2)
+ let captions=['Homologous chromosomes|Cặp NST tương đồng',co?'Crossing over · Prophase I|Trao đổi chéo · Kì đầu I':'No crossing over|Không trao đổi chéo','Two rows · Equator|Hai hàng · Mặt phẳng xích đạo','Homologues separate|NST tương đồng phân li','2 cells · n = 2|2 tế bào · 2 NST kép mỗi tế bào','No DNA replication|Không nhân đôi DNA','One row per cell|Một hàng trong mỗi tế bào','Sisters separate|Chromatid chị em phân li','Four nuclei|Bốn nhân mới','4 cells · n = 2|4 tế bào · 2 NST đơn mỗi tế bào']
+ lab(captions[mode],0,120,gold,18)
+ dot(-128,171,4,white);tx(say('Centromere|Tâm động'),-32,171,white,13)
+}
+function paint(){
+ c.clearRect(0,0,w,h)
+ let narrow=!video&&w<630
+ const panel=(x,y,k,fn)=>{c.save();c.translate(x,y);c.scale(k,k);fn();c.restore()}
+ if(video){c.fillStyle='#080e26';c.fillRect(0,0,w,h)}
+ let cy=video?328:h/2,k=Math.min(w/1000,(video?416:h-8)/400)
+ if(narrow){let m=Math.min(w/475,h/710);panel(w/2,h*.29,m,scene);panel(w/2,h*.78,m*.78,detail)}
+ else{
+ panel(w/2-214*k,cy,k,scene);panel(w/2+260*k,cy,k,detail)
+ path('#344060',1.5,[w/2+49*k,cy-167*k],[w/2+49*k,cy+167*k])}
+}
+function current(){mode=0;while(mode<9&&t>=times[mode+1])mode++}
+function refresh(){current();ui();dirty=true;prev=mode}
+function frame(ms){
+ let dt=Math.min(.15,(ms-last)/1000);last=ms
+ if(run){t+=dt*Number($('speed').value);if(stops&&t>=times[mode+1]){t=times[mode+1]-.01;run=false;ui()}
+ if(t>=72){t=72;run=false;ui()}current();if(prev!==mode)refresh();dirty=true}
+ if(dirty){paint();$('time').textContent=t.toFixed(1)+' / 72 s';$('seek').value=t;dirty=false}
+ requestAnimationFrame(frame)
+}
+function resize(){w=cv.clientWidth;h=cv.clientHeight;let d=Math.min(2,devicePixelRatio);cv.width=w*d;cv.height=h*d;c.setTransform(d,0,0,d,0,0);dirty=true}
+new ResizeObserver(resize).observe(cv)
+$('pure').onclick=()=>{focus=!focus;document.body.classList.toggle('focus',focus);ui()}
+$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.().catch(()=>$('full').textContent='F11')
+$('play').onclick=()=>{if(t>=71.98)t=0;else if(!run&&times[mode+1]-t<.02)t=times[mode+1];run=!run;refresh()}
+$('tour').onclick=()=>{t=0;run=true;refresh()}
+$('cross').onclick=()=>{co=!co;refresh()}
+$('seek').oninput=e=>{t=+e.target.value;run=false;refresh()}
+for(let i=1;i<=8;i++)$('speed').add(new Option(i/4+'×',i/4,i===4,i===4))
+resize();refresh();requestAnimationFrame(frame)
+
+</script></html>
